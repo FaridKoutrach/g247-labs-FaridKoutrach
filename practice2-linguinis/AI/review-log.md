@@ -42,7 +42,7 @@ Comparamos la propuesta con nuestra `client/src/pages/PlatoDetailPage.jsx` en lo
 | **Claves de listas** | La vista de detalle no tiene listas. | **Revisado aparte:** `PlatosPage` usa `key={plato.id}` y el selector de fotos `key={img.valor}`. Ninguna clave usa el índice. |
 | **Lo que avisó para revisar** (13 puntos) | Rutas `/` y `/platos/:id/editar`, que la lista lea `location.state.aviso`, tipos de `user.id`, 401 durante el borrado, imagen rota, foco al cambiar de página… | **Comprobados uno a uno.** Las rutas y el aviso ya existían y los tipos son números en los dos lados. **Descartados por ahora** el `onError` para imágenes rotas (solo se eligen fotos locales) y mover el foco al cambiar de página. Quedan anotados como mejoras. |
 
-**Defecto encontrado gracias a un agente.** El fallo del UUID en mayúsculas lo introdujo la IA que escribió el cliente (Claude) y lo detectó el agente UX/UI. Commit de la corrección: _(añadir aquí el enlace al commit cuando se suba la P2)_.
+**Defecto encontrado gracias a un agente.** El fallo del UUID en mayúsculas lo introdujo la IA que escribió el cliente (Claude) y lo detectó el agente UX/UI. Commit de la corrección: [e7174a0](https://github.com/FaridKoutrach/g247-labs-FaridKoutrach/commit/e7174a0c4cfb48f9fc70b9c85263354a33ee1016) (es el commit con el que se subió la P2: la corrección se hizo antes del primer commit, así que va incluida en él).
 
 ## Reflexión: tiempo ahorrado y qué necesitó revisión
 
