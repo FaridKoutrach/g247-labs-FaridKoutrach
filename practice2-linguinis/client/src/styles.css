@@ -1,0 +1,165 @@
+/* ESTILOS: un único archivo CSS normal para toda la app (un solo enfoque de estilos).
+   Misma identidad que en P1: colores de pizzería (tomate, albahaca, masa y harina). */
+
+/* 1. Variables y base */
+:root {
+  --tomate: #b8322a;
+  --tomate-oscuro: #8e231d;
+  --albahaca: #2f6b3a;
+  --masa: #3a2a1e;
+  --harina: #fbf6ec;
+  --papel: #fffdf8;
+  --gris: #6c6055;
+  --borde: #eadfcd;
+  --foco: #f0a020;
+  --radio: 18px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--harina); color: var(--masa); font: 15px/1.5 "Segoe UI", Arial, sans-serif; }
+body::before { content: ""; display: block; height: 6px; background: linear-gradient(90deg, var(--albahaca) 33%, white 33% 66%, var(--tomate) 66%); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3, .brand { font-family: Georgia, "Times New Roman", serif; }
+h1 { font-size: 40px; line-height: 1.1; margin: 8px 0 12px; }
+h2 { font-size: 24px; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+main, .site-header, .site-footer { max-width: 1180px; margin: 0 auto; padding: 24px; }
+main { min-height: 60vh; }
+main:focus { outline: none; }
+.muted { color: var(--gris); font-size: 13px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Foco visible: quien usa el teclado ve siempre dónde está. */
+:is(a, button, input, select, [tabindex]):focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.skip-link { position: absolute; left: 16px; top: -60px; background: var(--masa); color: white; padding: 10px 16px; border-radius: 10px; z-index: 10; }
+.skip-link:focus { top: 16px; }
+
+/* 2. Cabecera y pie */
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; background: var(--tomate); border-radius: 0 0 var(--radio) var(--radio); color: white; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 28px; font-weight: bold; }
+.brand img { width: 54px; height: 54px; object-fit: contain; background: white; border-radius: 50%; padding: 3px; }
+.brand span { color: #ffd3a8; font: bold 11px Arial, sans-serif; letter-spacing: 3px; border-left: 2px solid rgba(255, 255, 255, .4); padding-left: 12px; }
+.main-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.main-nav > a:not(.button) { text-decoration: none; padding: 8px 12px; border-radius: 99px; font-weight: bold; font-size: 14px; }
+.main-nav > a:not(.button):hover, .main-nav > a.active:not(.button) { background: rgba(255, 255, 255, .16); }
+.session { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
+.session-user { font-size: 13px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { margin-left: 6px; background: #ffd3a8; color: var(--tomate-oscuro); font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; }
+.site-footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--gris); font-size: 13px; border-top: 1px solid var(--borde); margin-top: 32px; }
+
+/* 3. Botones y formularios */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border: 1px solid var(--borde); border-radius: 99px; font: bold 14px "Segoe UI", Arial, sans-serif; text-decoration: none; cursor: pointer; background: white; color: var(--masa); }
+.button:disabled { opacity: .5; cursor: not-allowed; }
+.primary { background: var(--tomate); border-color: var(--tomate); color: white; }
+.primary:hover:not(:disabled) { background: var(--tomate-oscuro); }
+.secondary:hover:not(:disabled) { background: #f6efe3; }
+.danger { background: var(--tomate-oscuro); border-color: var(--tomate-oscuro); color: white; }
+.danger-outline { color: var(--tomate-oscuro); border-color: var(--tomate); }
+.danger-outline:hover { background: #fbe6e3; }
+.ghost { background: transparent; color: white; border-color: rgba(255, 255, 255, .6); min-height: 38px; padding: 6px 14px; }
+.ghost:hover { background: rgba(255, 255, 255, .14); }
+.hero-button { background: white; border-color: white; color: var(--tomate); white-space: nowrap; }
+.text-button { background: none; border: 0; color: var(--gris); padding: 8px 6px; font: 13px "Segoe UI", Arial, sans-serif; cursor: pointer; text-decoration: underline; }
+label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+input, select { font: inherit; }
+input:not([type=checkbox]), select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d6c7ae; border-radius: 10px; background: white; color: inherit; font-size: 14px; }
+input[type=checkbox] { accent-color: var(--tomate); width: 18px; height: 18px; margin: 0; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: bold; cursor: pointer; margin: 0; }
+.field { margin-bottom: 18px; }
+.field-error { display: block; color: var(--tomate-oscuro); font-size: 12px; margin-top: 5px; font-weight: bold; }
+.hint { display: block; color: var(--gris); font-size: 12px; margin-top: 6px; }
+[aria-invalid=true] { border-color: var(--tomate) !important; background: #fff6f4 !important; }
+.form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.availability { margin: 4px 0 20px; padding: 14px; background: #fbeae6; border-radius: 10px; }
+.form-note { color: var(--gris); font-size: 11px; margin-top: 14px; }
+
+/* 4. Portada, estadísticas y filtros */
+.intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 48px 40px 36px; margin: 8px 0 20px; border-radius: var(--radio); color: white;
+  background: linear-gradient(90deg, rgba(110, 18, 12, .92) 35%, rgba(110, 18, 12, .4)), url("/images/margherita.jpg") center / cover; }
+.intro p:not(.eyebrow) { max-width: 520px; color: #f3e8da; }
+.eyebrow { color: #ffd3a8; font-size: 11px; letter-spacing: 3px; font-weight: bold; }
+.detalle .eyebrow { color: var(--tomate); }
+.aviso { padding: 12px 16px; margin-bottom: 16px; border-radius: 10px; background: #e6f1e6; color: var(--albahaca); font-weight: bold; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 14px 20px; margin-bottom: 16px; background: var(--papel); border: 1px solid var(--borde); border-radius: 12px; font-size: 14px; }
+.stats b { color: var(--tomate); font-size: 17px; }
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto auto; align-items: end; gap: 12px; padding: 18px 20px 2px; margin-bottom: 18px; background: var(--papel); border: 1px solid var(--borde); border-radius: 12px; }
+.filters .check { margin-bottom: 30px; white-space: nowrap; }
+.filters .text-button { margin-bottom: 26px; }
+
+/* 5. Lista de platos (grid de tarjetas) */
+.list-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.list-caption h2 { color: var(--tomate); }
+.actualizando { font-size: 13px; color: var(--albahaca); font-weight: bold; }
+[aria-busy=true] .grid { opacity: .6; transition: opacity .2s; }
+.grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.card { position: relative; height: 100%; background: var(--papel); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.card:hover, .card:focus-within { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(58, 42, 30, .12); }
+.card-foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f3e9d8; }
+.card.agotado .card-foto { filter: grayscale(.8); opacity: .75; }
+.card-body { padding: 14px 16px 16px; }
+.card h3 { font-size: 18px; line-height: 1.25; }
+.card-link { text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; } /* toda la tarjeta es clicable */
+.card-link:focus-visible { outline: none; }
+.card:has(.card-link:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; }
+.card-meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.chip { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: .5px; padding: 2px 9px; border-radius: 99px; background: #f3e9d8; }
+.chip.pizza { background: #fbe0dc; color: var(--tomate-oscuro); }
+.chip.pasta { background: #fdf0cf; color: #7a5300; }
+.chip.agotado { background: #e9e4de; color: var(--gris); }
+.chip.mio { background: #e0efe2; color: var(--albahaca); }
+.card-precio { font-size: 20px; font-weight: bold; color: var(--tomate); }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 26px 0 6px; }
+
+/* 6. Estados: cargando, error y vacío */
+.estado { padding: 16px 18px; border-radius: 12px; margin: 12px 0; }
+.estado-cargando { display: flex; align-items: center; gap: 10px; color: var(--gris); }
+.estado-error { background: #fbe6e3; color: var(--tomate-oscuro); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-weight: bold; }
+.estado-vacio { background: var(--papel); border: 2px dashed var(--borde); text-align: center; padding: 40px 18px; display: grid; justify-items: center; gap: 14px; color: var(--gris); }
+.spinner { width: 18px; height: 18px; border: 3px solid var(--borde); border-top-color: var(--tomate); border-radius: 50%; animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } .card { transition: none; } }
+
+/* 7. Detalle, formulario, login y 404 */
+.volver { color: var(--gris); font-size: 14px; }
+.detalle-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; margin-top: 16px; align-items: start; }
+.detalle-foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); background: #f3e9d8; }
+.detalle-precio { font-size: 30px; font-weight: bold; color: var(--tomate); }
+.disponible { color: var(--albahaca); font-weight: bold; margin: 6px 0 18px; }
+.no-disponible { color: var(--gris); font-weight: bold; margin: 6px 0 18px; }
+.detalle-datos { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; padding: 14px 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); margin-bottom: 20px; }
+.detalle-datos dt { color: var(--gris); }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.form-page, .login { max-width: 560px; margin: 0 auto; }
+.login { max-width: 420px; padding-top: 24px; }
+.login .text-button { margin-top: 12px; }
+.editor { background: var(--papel); border: 1px solid var(--borde); border-top: 6px solid var(--tomate); border-radius: var(--radio); padding: 26px; margin-top: 16px; }
+.editor .primary { width: 100%; }
+.foto-picker { display: flex; gap: 12px; align-items: center; }
+.foto-preview { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--borde); flex-shrink: 0; }
+.not-found { text-align: center; padding: 48px 16px; display: grid; justify-items: center; gap: 12px; }
+.not-found-code { font: bold 96px Georgia, serif; color: var(--tomate); line-height: 1; }
+
+/* 8. Diálogo de confirmación (sustituye a confirm()) */
+.dialog { border: 0; border-radius: var(--radio); padding: 26px; max-width: 420px; width: calc(100% - 32px); color: var(--masa); background: var(--papel); border-top: 6px solid var(--tomate); }
+.dialog::backdrop { background: rgba(58, 42, 30, .55); }
+.dialog h2 { color: var(--tomate); margin-bottom: 10px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+/* 9. Responsive: en pantallas estrechas, todo en una columna. */
+@media (max-width: 860px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+  .filters .search-field { grid-column: 1 / -1; }
+  .filters .check, .filters .text-button { margin-bottom: 18px; }
+}
+@media (max-width: 640px) {
+  main, .site-header, .site-footer { padding: 16px; }
+  h1 { font-size: 30px; }
+  .brand { font-size: 22px; }
+  .brand img { width: 42px; height: 42px; }
+  .intro { flex-direction: column; align-items: flex-start; padding: 32px 20px 24px; }
+  .filters, .form-pair, .detalle-grid { grid-template-columns: 1fr; }
+  .detalle-grid { gap: 20px; }
+  .session-user { display: none; }
+  .pagination { gap: 8px; font-size: 13px; }
+}

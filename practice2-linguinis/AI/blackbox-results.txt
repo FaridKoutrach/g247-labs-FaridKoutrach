@@ -1,0 +1,32 @@
+
+> practice2-linguinis@1.0.0 test
+> node AI/blackbox.cjs
+
+BASE_URL=http://localhost:3000  prefijo=BB-b1573901-3766-4ae9-8c49-23022b6326d6
+
+PASS  Registro: 201 {id,email}, correo en minúsculas, 409 duplicado, 400 inválidos
+PASS  Registro: el "role" enviado en el cuerpo se ignora (queda user)
+PASS  Login 200 con token {sub, role}; 401 con el mismo mensaje; 400 faltan campos; /auth/me
+PASS  Lecturas públicas: listado {page,limit,total,items}, detalle, 404
+PASS  Escrituras sin token, con token basura o firmado con otro secreto → 401
+PASS  POST /platos: 201 + Location, propietario del token, id/propietario del cuerpo ignorados
+PASS  Usuario sobre su plato: PUT 200, PATCH 200, DELETE 204 sin cuerpo
+PASS  Usuario sobre plato ajeno: PUT, PATCH y DELETE → 403 y el plato no cambia
+PASS  Admin sobre plato ajeno: PUT 200, PATCH 200, DELETE 204 (propietario se mantiene)
+PASS  Orden de comprobación: 400 antes de 404 y de 403; 404 antes de 403
+PASS  Validación POST: 400 por campo (obligatorios, límites de precio, categoria, nombre, imagen)
+PASS  PUT exige el plato completo; PATCH parcial (≥1 campo) y conserva lo demás
+PASS  Paginación: rangos de page/limit (400), total antes de paginar, orden estable
+PASS  Filtros combinados, búsqueda sin mayúsculas, orden por lista blanca y parámetros inválidos
+PASS  mios=true: 401 sin sesión o con token falso; con sesión solo los platos propios
+PASS  /platos/stats: forma, mismo total que el listado con los mismos filtros, 400/401
+PASS  JSON mal formado 400 (field body), Content-Type incorrecto 415, cuerpo > 16 KB 413
+
+{
+  "groups": 17,
+  "passed": 17,
+  "failed": 0,
+  "responsesChecked": 149,
+  "leftoverOwnedIds": []
+}
+Nota: los usuarios registrados (bb-<uuid>-...@test.local) no se pueden borrar por la API.
