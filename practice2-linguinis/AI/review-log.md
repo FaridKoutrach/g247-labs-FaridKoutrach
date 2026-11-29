@@ -84,4 +84,14 @@ Cada integrante escribe su parte con sus palabras y la sube con su propia cuenta
 
 ### Jorge Nuño
 
-_(pendiente)_
+**Qué he revisado.** La parte de React: `client/src/api.js`, `auth/AuthContext.jsx` y `hooks/useFetch.js`, y la propuesta del agente UX/UI en `AI/ux/` comparada con nuestra `PlatoDetailPage.jsx`.
+
+**Qué he leído y comprobado.** `api.js` bloque a bloque: añade `Authorization: Bearer` si hay sesión; `fetch` solo falla si no hay respuesta (API apagada, que se convierte en status 0, o una cancelación), así que, como en P1, hay que mirar `respuesta.ok`; `ApiError` convierte los errores de Zod en `{ campo: mensaje }` para enseñarlos junto a cada campo; y un 401 solo cierra la sesión si la petición llevaba token, de modo que un login fallido se enseña como «credenciales incorrectas». Como `api.js` no es un componente, no puede usar `useAuth()`: `AuthContext` le pasa el token y el `logout` con `setToken` y `setOnUnauthorized`. `useFetch` se reutiliza en la lista, las estadísticas, el detalle y el formulario, y cancela la petición anterior con `AbortController`.
+
+**Agentes.** Estoy de acuerdo con lo aceptado y lo descartado. Lo más útil fue el UUID en mayúsculas, que `PlatoDetailPage.jsx` corrige ahora comparando con `id.toLowerCase()`.
+
+**Qué cambiaría.** En `api.js`, el `.catch(() => null)` que lee el cuerpo también se traga una cancelación que llegue justo mientras se lee la respuesta: `api()` devuelve `null`, `useFetch` lo guarda y la lista se vaciaría un instante. Claude lo reprodujo con una prueba en Node. En local es muy raro, así que lo dejo anotado.
+
+**Qué he aprendido.** Que en P2 la web (5173) y la API (3000) son orígenes distintos, y por eso hacen falta la dirección completa de la API y CORS; que centralizar las peticiones en un módulo evita repetir el token y las comprobaciones en cada página; y que lo que propone un agente hay que revisarlo antes de integrarlo.
+
+*La revisión es mía; Claude me guio por el código y me ayudó a redactarla.*
